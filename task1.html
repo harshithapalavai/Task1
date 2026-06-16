@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House Price Predictor</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:2.5rem;
+}
+
+.header p{
+    color:#cbd5e1;
+    margin-top:8px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2563eb;
+    transform:translateY(-2px);
+}
+
+.result{
+    text-align:center;
+    margin-top:20px;
+}
+
+.price{
+    font-size:2rem;
+    color:#4ade80;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
+    margin-top:20px;
+}
+
+.stat-box{
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:10px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#94a3b8;
+}
+
+@media(max-width:768px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>House Price Predictor</h1>
+        <p>Estimate property prices using house features</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Enter House Details</h2>
+
+            <label>Square Feet</label>
+            <input type="number" id="sqft" placeholder="e.g. 2000">
+
+            <label>Bedrooms</label>
+            <input type="number" id="bedrooms" placeholder="e.g. 4">
+
+            <label>Bathrooms</label>
+            <input type="number" id="bathrooms" placeholder="e.g. 3">
+
+            <button onclick="predictPrice()">Predict Price</button>
+        </div>
+
+        <div class="card">
+            <h2>Prediction Result</h2>
+
+            <div class="result">
+                <p>Estimated House Price</p>
+                <div class="price" id="result">$0</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    Market Trend: Stable Growth
+                </div>
+
+                <div class="stat-box">
+                    Demand Level: High
+                </div>
+
+                <div class="stat-box">
+                    Investment Score: 8.5 / 10
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Developed using HTML, CSS & JavaScript
+    </div>
+
+</div>
+
+<script>
+function predictPrice(){
+
+    let sqft = parseFloat(document.getElementById("sqft").value);
+    let bedrooms = parseInt(document.getElementById("bedrooms").value);
+    let bathrooms = parseInt(document.getElementById("bathrooms").value);
+
+    if(isNaN(sqft) || isNaN(bedrooms) || isNaN(bathrooms)){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    let price =
+        50000 +
+        (150 * sqft) +
+        (10000 * bedrooms) +
+        (15000 * bathrooms);
+
+    document.getElementById("result").innerHTML =
+        "$" + price.toLocaleString();
+}
+</script>
+
+</body>
+</html>
